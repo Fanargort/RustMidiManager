@@ -61,6 +61,17 @@ internal static class Program
         Check(RustFiles.Discover([steam]) == rust, "Steam VDF custom library and manifest");
         Check(!RustFiles.IsInstall(secondary), "reject incomplete installation");
 
+        string ferriteRust = Path.Combine(root, "Ferrite Rust");
+        Directory.CreateDirectory(Path.Combine(ferriteRust, "bin"));
+        Directory.CreateDirectory(Path.Combine(ferriteRust, "data"));
+        File.WriteAllText(Path.Combine(ferriteRust, "RustClient.exe"), "");
+        File.WriteAllText(Path.Combine(ferriteRust, "bin", "ferrite-depot.json"), "{}");
+        Check(RustFiles.IsInstall(ferriteRust), "recognize new Ferrite engine Rust installation");
+        string exeOnly = Path.Combine(root, "ExeOnly");
+        Directory.CreateDirectory(exeOnly);
+        File.WriteAllText(Path.Combine(exeOnly, "RustClient.exe"), "");
+        Check(!RustFiles.IsInstall(exeOnly), "reject folder with only RustClient.exe");
+
         byte[] fixture = Convert.FromHexString("4D546864000000060000000101E04D54726B0000001400FF510307A12000903C648360803C0000FF2F00");
         var parsed = MidiFile.Read(fixture);
         Check(parsed.Tracks == 1 && parsed.Messages.Count == 2 && Math.Abs(parsed.Duration - .5) < 1e-6, "SMF tempo, timing and notes");

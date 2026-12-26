@@ -177,7 +177,7 @@ public partial class MainWindow
         if (importing || syncing) { Report("Дождитесь завершения текущей операции."); return; }
         string path = RustPath.Text.Trim();
         if (path.Length > 0 && !RustFiles.IsInstall(path))
-        { Report("Папка должна содержать RustClient.exe и RustClient_Data."); return; }
+        { Report("Папка должна содержать RustClient.exe и данные игры (RustClient_Data или bin/data)."); return; }
         Data.Rust = path.Length > 0 ? Path.GetFullPath(path) : "";
         library.Save();
         string error = await SyncMusic();

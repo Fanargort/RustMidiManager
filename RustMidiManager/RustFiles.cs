@@ -7,8 +7,11 @@ namespace RustMidiManager;
 static class RustFiles
 {
     public static bool IsInstall(string? path) =>
-        !string.IsNullOrWhiteSpace(path) && File.Exists(Path.Combine(path, "RustClient.exe"))
-        && Directory.Exists(Path.Combine(path, "RustClient_Data"));
+        !string.IsNullOrWhiteSpace(path)
+        && File.Exists(Path.Combine(path, "RustClient.exe"))
+        && (Directory.Exists(Path.Combine(path, "RustClient_Data"))
+            || File.Exists(Path.Combine(path, "bin", "ferrite-depot.json"))
+            || (Directory.Exists(Path.Combine(path, "bin")) && Directory.Exists(Path.Combine(path, "data"))));
 
     public static IEnumerable<string> SteamLibraries(string steam)
     {
@@ -58,7 +61,7 @@ static class RustFiles
 
     public static string Instruments(string rust)
     {
-        if (!IsInstall(rust)) throw new IOException("Выберите папку установки Rust с RustClient.exe и RustClient_Data.");
+        if (!IsInstall(rust)) throw new IOException("Выберите папку установки Rust с RustClient.exe и данными игры (RustClient_Data или bin/data).");
         return Directory.CreateDirectory(Path.Combine(rust, "instruments")).FullName;
     }
 
